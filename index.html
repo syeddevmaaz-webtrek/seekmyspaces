@@ -204,10 +204,7 @@ section{padding:clamp(70px,9vw,130px) 0}
 .map{margin-top:clamp(3rem,6vw,5rem)}
 .map .top{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
 .map h3{font-size:clamp(1.6rem,3vw,2.2rem)}
-.tabs{display:flex;gap:.6rem;flex-wrap:wrap}
-.tabs button{padding:.55rem 1.2rem;border:1px solid #cfc9b8;font-size:.85rem;transition:.3s}
-.tabs button:hover{border-color:var(--green)}
-.tabs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--cream)}
+.addr{color:#5c6762;font-size:.95rem}
 .frame{position:relative;height:clamp(320px,45vw,480px);background:var(--char)}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) contrast(.95)}
 .map .link{margin-top:1.2rem}
@@ -437,15 +434,11 @@ footer{background:var(--green);color:var(--cream);padding:70px 0 30px}
  </div>
  <div class="wrap map rv">
   <div class="top">
-   <h3>Find our properties in Indore</h3>
-   <div class="tabs" id="tabs" role="group" aria-label="Choose a city">
-    <button type="button" data-q="Vijay Nagar, Indore" aria-pressed="true">Vijay Nagar</button>
-    <button type="button" data-q="Scheme No 78, Indore" aria-pressed="false">Scheme No. 78</button>
-    <button type="button" data-q="Super Corridor, Indore" aria-pressed="false">Super Corridor</button>
-   </div>
+   <h3>Visit our office</h3>
+   <p class="addr">Business Park, Phase 3, Indore 452001</p>
   </div>
-  <div class="frame"><iframe id="mapf" title="Google Map of SeekMySpaces locations in Indore" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Vijay%20Nagar%2C%20Indore&amp;z=13&amp;output=embed" allowfullscreen></iframe></div>
-  <a class="link" id="mapl" href="https://www.google.com/maps/search/?api=1&amp;query=Vijay%20Nagar%2C%20Indore" target="_blank" rel="noopener">Open in Google Maps <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+  <div class="frame"><iframe id="mapf" title="Google Map of SeekMySpaces office, Business Park, Phase 3, Indore 452001" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Business%20Park%2C%20Phase%203%2C%20Indore%20452001&amp;z=15&amp;output=embed" allowfullscreen></iframe></div>
+  <a class="link" id="mapl" href="https://www.google.com/maps/search/?api=1&amp;query=Business%20Park%2C%20Phase%203%2C%20Indore%20452001" target="_blank" rel="noopener">Open in Google Maps <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
  </div>
 </section>
 </main>
@@ -459,7 +452,7 @@ footer{background:var(--green);color:var(--cream);padding:70px 0 30px}
     <a href="https://www.instagram.com/seek_my_space/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".5"/></svg></a>
    </div>
   </div>
-  <div class="fb"><span>© 2026 SeekMySpaces. All rights reserved.</span><nav><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Sitemap</a></nav></div>
+  <div class="fb"><span>© 2026 SeekMySpaces. All rights reserved.</span></div>
  </div>
 </footer>
 
@@ -547,14 +540,6 @@ qf.addEventListener('submit',function(e){
  var a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';a.textContent='Open WhatsApp again';a.style.textDecoration='underline';qs.appendChild(a);
  qf.reset();
 });
-
-/* Map */
-var mf=$('#mapf'),ml=$('#mapl'),tabs=$$('#tabs button');
-tabs.forEach(function(b){b.addEventListener('click',function(){
- var q=encodeURIComponent(b.dataset.q);
- tabs.forEach(function(t){t.setAttribute('aria-pressed',t===b)});
- mf.src='https://maps.google.com/maps?q='+q+'&z=13&output=embed';
- ml.href='https://www.google.com/maps/search/?api=1&query='+q})});
 
 /* Scroll progress + banner parallax */
 var sp=$('#sp'),bn=$('.banner'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,tick=false;
