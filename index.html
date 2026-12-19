@@ -176,6 +176,16 @@ section{padding:clamp(70px,9vw,130px) 0}
 .stats b{font:400 2.4rem var(--serif);color:var(--accent);min-width:120px}
 .stats span{font-size:.9rem;color:#cfd3cc}
 
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2.4rem;margin-top:clamp(3rem,6vw,5.5rem)}
+.why article{padding:1.8rem 0 2.2rem;border-top:1px solid rgba(247,244,237,.18)}
+.why .no{font:400 1rem var(--serif);color:var(--accent);letter-spacing:.1em}
+.why h3{font-size:1.5rem;margin:.7rem 0 .6rem}
+.about .why p{max-width:none;margin:0;font-size:.92rem;color:#cfd3cc}
+@media(max-width:1024px){.why{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.why{grid-template-columns:1fr}}
+
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
 /* BANNER */
 .banner{position:relative;min-height:clamp(540px,50vw,860px);display:flex;align-items:center;color:var(--cream);background-color:var(--char);background-size:cover;background-position:center calc(40% + var(--py,0px));padding:0}
 .banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,29,24,.82) 0%,rgba(16,29,24,.45) 38%,rgba(16,29,24,.08) 72%,rgba(16,29,24,.3) 100%),linear-gradient(0deg,rgba(16,29,24,.45),transparent 40%)}
@@ -479,20 +489,28 @@ footer{background:var(--green);color:var(--cream);padding:70px 0 30px}
 </section>
 
 <section class="about" id="about">
- <div class="wrap g">
-  <button class="vid rv" id="watch" role="img" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=75')" aria-label="Watch our story – modern luxury home interior">
-   <span class="play"><i><svg class="i" viewBox="0 0 24 24" style="fill:currentColor"><path d="M8 5.500v13l11-6.500z"/></svg></i>Watch Our Story</span>
-  </button>
-  <div class="rv">
-   <span class="eyebrow">About SeekMySpaces</span>
-   <h2>Building<br>better lives</h2>
-   <p>We believe a home is more than a structure — it’s the foundation for a happier, healthier life. At SeekMySpaces, we create spaces that inspire, connect and grow with you.</p>
-   <a class="btn" href="#contact" id="story">Our Story</a>
-   <div class="stats">
-    <div><b data-n="10" data-s="+">0</b><span>Years of Trust</span></div>
-    <div><b data-n="25" data-s="+">0</b><span>Projects Delivered</span></div>
-    <div><b data-n="5000" data-s="+">0</b><span>Happy Families</span></div>
+ <div class="wrap">
+  <div class="g">
+   <div class="vid rv" role="img" aria-label="Aerial view of the Dubai Frame">
+    <video id="av" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="dubai-frame.mp4" type="video/mp4"></video>
    </div>
+   <div class="rv">
+    <span class="eyebrow">About SeekMySpaces</span>
+    <h2>Why choose<br>SEEK MY SPACE?</h2>
+    <div class="stats">
+     <div><b data-n="10" data-s="+">0</b><span>Years of Trust</span></div>
+     <div><b data-n="25" data-s="+">0</b><span>Projects Delivered</span></div>
+     <div><b data-n="5000" data-s="+">0</b><span>Happy Families</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="why">
+   <article class="rv"><span class="no">01</span><h3>Trust &amp; Transparency</h3><p>We believe in honest communication and transparent property dealings, ensuring a smooth and reliable experience.</p></article>
+   <article class="rv"><span class="no">02</span><h3>Genuine Opportunities</h3><p>Explore carefully curated property options with accurate information and all the essential details.</p></article>
+   <article class="rv"><span class="no">03</span><h3>India &amp; Dubai</h3><p>Discover promising real estate opportunities across India and Dubai, tailored to your investment and lifestyle goals.</p></article>
+   <article class="rv"><span class="no">04</span><h3>Personalised Assistance</h3><p>Receive dedicated, one-on-one guidance at every step of your real estate journey.</p></article>
+   <article class="rv"><span class="no">05</span><h3>End-to-End Solutions</h3><p>From buying and selling to construction and other property-related services, we offer complete real estate solutions under one roof.</p></article>
+   <article class="rv"><span class="no">06</span><h3>Client-First Approach</h3><p>Your needs, preferences and aspirations are our priority. We focus on delivering solutions that truly align with your goals.</p></article>
   </div>
  </div>
 </section>
@@ -611,7 +629,6 @@ modal.addEventListener('click',function(e){if(e.target===modal||e.target.classLi
 cards.addEventListener('click',function(e){var c=e.target.closest('.card');if(!c)return;var p=P[c.dataset.i];
  open('<div class="pic" style="background-image:'+bg(p)+'"></div><div class="inf"><span class="eyebrow" style="color:#8a7a58">'+p.s+'</span><h3>'+p.n+'</h3><div class="loc">'+pin+p.l+'</div><div class="spec"><span>'+area+p.a+'</span></div><ul class="hl">'+p.f.map(li).join('')+'</ul><a class="btn dark" href="#contact" data-close data-p="'+p.n+'">Enquire About This Property</a></div>')});
 box.addEventListener('click',function(e){if(e.target.hasAttribute('data-close')){var sel=$('#qi');if(sel&&e.target.dataset.p)sel.value=e.target.dataset.p;close()}});
-$('#watch').addEventListener('click',function(){open('<div class="vx"><div><h3 style="font-size:2rem">Our Story</h3><p style="margin-top:1rem;color:#cfd3cc">The SeekMySpaces film is coming soon. In the meantime, explore our homes or get in touch.</p></div></div>','vbox')});
 
 /* Nav */
 var hd=$('header'),menu=$('#menu'),bg=$('#burger');
@@ -657,6 +674,11 @@ qf.addEventListener('submit',function(e){
  var a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';a.textContent='Open WhatsApp again';a.style.textDecoration='underline';qs.appendChild(a);
  qf.reset();
 });
+
+/* About video: respect reduced motion, pause off screen */
+var av=$('#av');
+if(av){if(matchMedia('(prefers-reduced-motion:reduce)').matches){av.removeAttribute('autoplay');av.pause()}
+ else if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var pr=av.play();if(pr&&pr.catch)pr.catch(function(){})}else av.pause()})},{threshold:.1}).observe(av)}}
 
 /* Banner videos: play in sequence, loop the pair, pause off screen */
 var vids=[$('#bv'),$('#bv2')],cur=0,inView=true,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
