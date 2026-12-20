@@ -149,6 +149,12 @@ section{padding:clamp(70px,9vw,130px) 0}
 .banner::before{z-index:1}
 .banner .wrap{z-index:2}
 
+.vbtn{position:absolute;z-index:3;width:56px;height:56px;border-radius:50%;border:1px solid var(--cream);color:var(--cream);background:rgba(16,29,24,.6);display:none;place-items:center;transition:.3s}
+.vbtn.show{display:grid}
+.vbtn:hover{background:var(--accent);color:var(--green);border-color:var(--accent)}
+.banner .vbtn{left:var(--pad);bottom:24px}
+.vid .vbtn{right:16px;bottom:16px}
+
 /* GALLERY */
 .gal{background:var(--cream)}
 .gtabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
@@ -553,6 +559,7 @@ footer{background:var(--green);color:var(--cream);padding:70px 0 30px}
   <div class="g">
    <div class="vid rv" role="img" aria-label="Aerial view of the Dubai Frame">
     <video id="av" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="dubai-frame.mp4" type="video/mp4"></video>
+    <button type="button" class="vbtn" id="apl" aria-label="Play video"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5.500v13l11-6.500z"/></svg></button>
    </div>
    <div class="rv">
     <span class="eyebrow">About SeekMySpaces</span>
@@ -578,6 +585,7 @@ footer{background:var(--green);color:var(--cream);padding:70px 0 30px}
 <section class="banner" role="img" aria-label="Dubai skyline from above at dusk">
  <video id="bv" class="on" autoplay muted playsinline preload="auto" aria-hidden="true"><source src="dubai-skyline.mp4" type="video/mp4"></video>
  <video id="bv2" muted playsinline preload="auto" aria-hidden="true"><source src="dubai-frame.mp4" type="video/mp4"></video>
+ <button type="button" class="vbtn" id="bpl" aria-label="Play background video"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5.500v13l11-6.500z"/></svg></button>
  <div class="wrap">
   <div class="rv">
    <span class="eyebrow">It’s more than a home</span>
@@ -758,18 +766,25 @@ qf.addEventListener('submit',function(e){
  qf.reset();
 });
 
-/* About video: respect reduced motion, pause off screen */
-var av=$('#av');
-if(av){if(matchMedia('(prefers-reduced-motion:reduce)').matches){av.removeAttribute('autoplay');av.pause()}
- else if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var pr=av.play();if(pr&&pr.catch)pr.catch(function(){})}else av.pause()})},{threshold:.1}).observe(av)}}
-
-/* Banner videos: play in sequence, loop the pair, pause off screen */
-var vids=[$('#bv'),$('#bv2')],cur=0,inView=true,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Background videos: reliable autoplay on phones, with tap-to-play fallback */
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var bv=$('#bv'),bv2=$('#bv2'),av=$('#av'),bpl=$('#bpl'),apl=$('#apl');
+bv.poster=urlOf($('#cd1'));bv2.poster=urlOf($('#cd5'));av.poster=urlOf($('#cd3'));
+[bv,bv2,av].forEach(function(v){v.muted=true;v.defaultMuted=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','')});
+var vids=[bv,bv2],cur=0,inB=true,inA=true,optIn=!rm;
 function vplay(v){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
-function vgo(i){cur=i;vids.forEach(function(v,k){v.classList.toggle('on',k===i)});vids[i].currentTime=0;if(inView&&!still)vplay(vids[i])}
+function ui(){bpl.classList.toggle('show',inB&&vids[cur].paused&&!vids[cur].ended);apl.classList.toggle('show',inA&&av.paused)}
+function vgo(i){cur=i;vids.forEach(function(v,k){v.classList.toggle('on',k===i)});vids[i].currentTime=0;if(inB&&optIn)vplay(vids[i]);ui()}
 vids.forEach(function(v,k){v.addEventListener('ended',function(){if(k===cur)vgo((k+1)%vids.length)})});
-if(still){vids[0].removeAttribute('autoplay');vids[0].pause()}
-else if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){inView=e.isIntersecting;if(inView)vplay(vids[cur]);else vids[cur].pause()})},{threshold:.05}).observe($('.banner'))}
+[bv,bv2,av].forEach(function(v){['play','playing','pause','ended'].forEach(function(ev){v.addEventListener(ev,ui)})});
+if(rm){bv.removeAttribute('autoplay');bv.pause();av.removeAttribute('autoplay');av.pause()}
+bpl.addEventListener('click',function(){optIn=true;vplay(vids[cur])});
+apl.addEventListener('click',function(){optIn=true;vplay(av)});
+['touchstart','pointerdown','keydown'].forEach(function(ev){addEventListener(ev,function(){if(!optIn)return;if(inB&&vids[cur].paused&&!vids[cur].ended)vplay(vids[cur]);if(inA&&av.paused)vplay(av)},{once:true,passive:true})});
+if('IntersectionObserver' in window){
+ new IntersectionObserver(function(es){es.forEach(function(e){inB=e.isIntersecting;if(inB){if(optIn)vplay(vids[cur])}else vids[cur].pause();ui()})},{threshold:.05}).observe($('.banner'));
+ new IntersectionObserver(function(es){es.forEach(function(e){inA=e.isIntersecting;if(inA){if(optIn)vplay(av)}else av.pause();ui()})},{threshold:.1}).observe(av)}
+setTimeout(ui,1200);
 
 /* Scroll progress + banner parallax */
 var sp=$('#sp'),bn=$('.banner'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,tick=false;
